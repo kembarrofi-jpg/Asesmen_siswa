@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pengajuan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen w-full bg-gray-100">
+
+     <nav class="bg-gradient-to-b from-blue-600 to-blue-300 text-white p-5 shadow-lg fixed  w-full">
+        <div class="justify-between flex">
+            <h1 class="text-xl font-bold">PENDATAAN SISWA</h1>
+            <a href="/petugas" class="bg-white text-blue-700 px-4 py-2 rounded-lg font-semibold">
+            Kembali
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto p-6">
+        <h2 class="text-2xl font-bold mt-20 mb-5">Detail Pengajuan Siswa</h2>
+        <div class="bg-white p-6 rounded-xl shadow space-y-4">
+            <div>
+                <p class="text-gray-500 text-sm">Nama Siswa</p>
+                <p class="font-semibold"><%= pengajuan.nama %></p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm">Kelas</p>
+                <p class="font-semibold"><%= pengajuan.kelas || '-' %></p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm">Alamat</p>
+                <p class="font-semibold"><%= pengajuan.alamat %></p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm">Status Tinggal</p>
+                <p class="font-semibold"><%= pengajuan.status_tinggal.replaceAll('_', ' ') %></p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm">Kondisi Hunian</p>
+                <p class="font-semibold"><%= pengajuan.kondisi_hunian.replaceAll('_', ' ') %></p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm">Kondisi Keluarga</p>
+                <p class="font-semibold"><%= pengajuan.kondisi_keluarga.replaceAll('_', ' ') %></p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm">Kendala</p>
+                <p class="font-semibold"><%= pengajuan.kendala || '-' %></p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm mb-2">Foto Pendukung</p>
+
+                <% if (pengajuan.foto) { %>
+                    <img
+                        src="/petugas/foto/<%= pengajuan.id %>"
+                        alt="Foto Pendukung Siswa"
+                        class="w-full max-w-sm rounded-xl border shadow"
+                    >
+                <% } else { %>
+                    <p class="font-semibold">Tidak ada foto yang diunggah.</p>
+                <% } %>
+            </div>
+            <hr>
+            <form action="/petugas/pengajuan/<%= pengajuan.id %>" method="POST">
+                <div>
+                    <label class="block font-semibold mb-2">Status Pengajuan</label>
+                    <select name="status" class="w-full border rounded-lg p-3" required>
+                        <option value="belum_ditinjau" <%= pengajuan.status === 'belum_ditinjau' ? 'selected' : '' %>>Belum Ditinjau</option>
+                        <option value="perlu_komunikasi" <%= pengajuan.status === 'perlu_komunikasi' ? 'selected' : '' %>>Perlu Komunikasi</option>
+                        <option value="dirujuk_bk" <%= pengajuan.status === 'dirujuk_bk' ? 'selected' : '' %>>Dirujuk BK</option>
+                        <option value="dalam_pendampingan" <%= pengajuan.status === 'dalam_pendampingan' ? 'selected' : '' %>>Dalam Pendampingan</option>
+                        <option value="selesai" <%= pengajuan.status === 'selesai' ? 'selected' : '' %>>Selesai</option>
+                    </select>
+                </div>
+                <div class="mt-4">
+                    <label class="block font-semibold mb-2">Pesan untuk Siswa</label>
+                    <textarea name="pesan_siswa" rows="3" class="w-full border rounded-lg p-3"><%= pengajuan.pesan_siswa || '' %></textarea>
+                </div>
+                <div class="mt-4">
+                    <label class="block font-semibold mb-2">Catatan Internal Petugas</label>
+                    <textarea name="catatan_internal" rows="3" class="w-full border rounded-lg p-3"><%= pengajuan.catatan_internal || '' %></textarea>
+                </div>
+                <button type="submit" class="mt-5 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">
+                    Simpan Perubahan
+                </button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

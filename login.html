@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pendataan Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="w-full min-h-screen flex items-center justify-end overflow-hidden bg-gradient-to-br from-blue-600 to-blue-300">
+
+    <div class="hidden md:flex w-[59%] min-h-screen shrink-0 flex-col items-center justify-end px-10">
+        <div class="w-full text-left px-20">
+            <h1 class="text-white text-6xl lg:text-5xl font-extrabold tracking-wide">
+                Pendataan Kondisi dan Dukungan kepada Siswa
+            </h1>
+            <p class="text-blue-100 text-sm font-semibold tracking-[0.3em] uppercase mt-4">
+                SMK NEGERI 8 MALANG
+            </p>
+        </div>
+
+        <img src="/Pink Aesthetic Desktop Wallpaper_20261124_144839_0000.png"
+             alt="Ilustrasi Pendataan Siswa"
+             class="w-full max-w-none object-contain">
+    </div>
+
+    <div class="bg-white w-[45%] min-h-screen rounded-l-[9rem] shadow-2xl flex items-center justify-center p-10 shrink-0">
+        <div class="w-full max-w-md">
+
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-slate-900">
+                    Pendataan Siswa
+                </h1>
+                <p class="text-slate-500 mt-2 text-sm">
+                    Silakan login untuk melanjutkan
+                </p>
+            </div>
+
+            <form action="/login" method="POST">
+                <div class="mb-5">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Username
+                    </label>
+                    <input type="text" name="username"
+                        placeholder="Masukkan username" required
+                        class="w-full border border-slate-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Password
+                    </label>
+                    <input type="password" name="password"
+                        placeholder="Masukkan password" required
+                        class="w-full border border-slate-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold p-3 rounded-lg transition">
+                    Masuk
+                </button>
+            </form>
+
+            <p class="text-center text-sm text-slate-500 mt-6">
+                Belum punya akun?
+                <button type="button" onclick="bukaRegister()"
+                    class="text-blue-700 font-semibold hover:underline">
+                    Daftar sekarang
+                </button>
+            </p>
+
+        </div>
+    </div>
+
+    <!-- POPUP REGISTER -->
+    <div id="popupRegister" class="fixed inset-0 bg-black/50 z-50 items-center justify-center p-4 hidden">
+
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-7 relative">
+
+            <button type="button" onclick="tutupRegister()"
+                class="absolute top-4 right-5 text-2xl text-slate-400 hover:text-red-500">
+                &times;
+            </button>
+
+            <h2 class="text-2xl font-bold text-slate-900 text-center">
+                Daftar Akun
+            </h2>
+
+            <p class="text-sm text-slate-500 text-center mt-2 mb-6">
+                Buat akun siswa SMART SCHOOL
+            </p>
+
+            <form action="/register" method="POST">
+
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-2">
+                        Nama Lengkap
+                    </label>
+                    <input type="text" name="nama" required
+                        placeholder="Masukkan nama lengkap"
+                        class="w-full border border-slate-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-2">
+                        Username
+                    </label>
+                    <input type="text" name="username" required
+                        placeholder="Buat username"
+                        class="w-full border border-slate-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-2">
+                        Kelas
+                    </label>
+                    <input type="text" name="kelas" required
+                        placeholder="Contoh: XI RPL C"
+                        class="w-full border border-slate-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold mb-2">
+                        Password
+                    </label>
+                    <input type="password" name="password" required minlength="6"
+                        placeholder="Buat password minimal 6 karakter"
+                        class="w-full border border-slate-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold p-3 rounded-lg transition">
+                    Daftar Akun
+                </button>
+
+            </form>
+        </div>
+    </div>
+    <!-- NOTIFIKASI BERHASIL DAFTAR -->
+<div id="notifikasi"
+    class="hidden fixed top-5 right-5 z-[100] bg-white border-l-4 border-green-500 shadow-xl rounded-lg p-4 w-80">
+
+    <div class="flex items-center gap-3">
+        <div class="text-green-600 text-2xl">✓</div>
+        <div>
+            <p class="font-bold text-gray-800">Berhasil!</p>
+            <p class="text-sm text-gray-600">
+                Akun berhasil dibuat. Silakan login.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Fungsi membuka popup
+    function bukaRegister() {
+        const popup = document.getElementById('popupRegister');
+        popup.classList.remove('hidden');
+        popup.classList.add('flex');
+    }
+
+    // Fungsi menutup popup
+    function tutupRegister() {
+        const popup = document.getElementById('popupRegister');
+        popup.classList.remove('flex');
+        popup.classList.add('hidden');
+    }
+
+    const params = new URLSearchParams(window.location.search);
+
+    // Notifikasi pengajuan berhasil
+    if (params.get('berhasil') === '1') {
+        alert('Pengajuan kamu berhasil disimpan!');
+        window.history.replaceState({}, document.title, '/siswa');
+    }
+
+    // Notifikasi register berhasil
+    if (params.get('daftar') === 'berhasil') {
+        const notif = document.getElementById('notifikasi');
+
+        notif.classList.remove('hidden');
+
+        window.history.replaceState({}, document.title, '/');
+
+        // Notifikasi hilang setelah 4 detik
+        setTimeout(() => {
+            notif.classList.add('hidden');
+        }, 4000);
+    }
+</script>
+</body>
+</html>

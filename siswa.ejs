@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-white min-h-screen text-slate-800">
+
+<div class="flex min-h-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-slate-100 hidden md:flex flex-col p-5 min-h-screen shrink-0">
+
+        <div class="mb-10 px-2">
+            <h1 class="text-2xl text-blue-500 font-extrabold ">SMART SCHOOL</h1>
+            <p class="text-xs text-slate-500 mt-1">SMK NEGERI 8 MALANG</p>
+        </div>
+
+        <p class="text-xs font-semibold  uppercase mb-3 px-3">Menu Utama</p>
+        <a href="#" class="bg-blue-500 text-white p-3 -ml-5 pl-8 pr-3 rounded-r-lg rounded-l-none mb-2 font-semibold">▦ &nbsp; Dashboard</a>
+        <a href="#status" class="text-slate-700 hover:bg-blue-50 hover:text-blue-600 p-3 rounded-lg mb-2 transition-colors duration-200 cursor-pointer">◷ &nbsp; Status Pengajuan</a>
+        <a href="#formulir" class="text-slate-700 hover:bg-blue-50 hover:text-blue-600 p-3 rounded-lg mb-2 transition-colors duration-200 cursor-pointer">▤ &nbsp; Formulir Saya</a>
+        <a href="#pesan"class="text-slate-700 hover:bg-blue-50 hover:text-blue-600 p-3 rounded-lg mb-2 transition-colors duration-200 cursor-pointer">✉ &nbsp; Pesan Petugas</a>
+        <div class="mt-auto">
+            <a href="/logout" class="block text-center bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-lg font-semibold">Keluar</a>
+        </div>
+    </aside>
+
+    <!-- KONTEN -->
+    <main class="flex-1 min-w-0 p-5 md:p-8">
+
+        <!-- HEADER -->
+        <header class="flex justify-between items-center mb-8 border-b border-slate-200 pb-5">
+            <div>
+                <p class="text-sm text-slate-400">Halaman Siswa</p>
+                <h2 class="text-2xl font-bold">Dashboard</h2>
+            </div>
+
+            <div class="flex items-center gap-3 bg-blue-500 p-2 rounded-full">
+                <div class="bg-slate-100 p-3 rounded-full">🔔</div>
+                <div class="flex items-center gap-2 bg-slate-100  rounded-full px-4 py-2">
+                    <div class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">H</div>
+                    <div>
+                        <p class="text-sm font-semibold"><%= user.nama %></p>
+                        <p class="text-xs text-slate-400">Akun Saya</p>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- SAPAAN -->
+        <section class="mb-7">
+            <h2 class="text-2xl font-bold">HELLO, <%= user.nama.toUpperCase() %>!</h2>
+            <p class="text-sm text-slate-600 mt-1">Selamat datang di sistem pendataan kondisi dan dukungan siswa.</p>
+        </section>
+
+        <!-- PEMBUNGKUS STATUS -->
+    <div class="relative mb-7">
+        <!-- KARTU STATUS -->
+        <section class="relative bg-gradient-to-br from-blue-600 to-blue-300 rounded-2xl p-6 md:p-8 text-white min-h-[230px]">
+            <div class="relative z-10 w-3/5">
+                <p class="text-blue-100 text-sm font-medium">STATUS PENGAJUAN</p>
+                <%
+                    let progres = 0;
+
+                    if (pengajuan) {
+                        if (pengajuan.status === 'belum_ditinjau') {
+                            progres = 20;
+                        } else if (pengajuan.status === 'perlu_komunikasi') {
+                            progres = 40;
+                        } else if (pengajuan.status === 'dirujuk_bk') {
+                            progres = 60;
+                        } else if (pengajuan.status === 'dalam_pendampingan') {
+                            progres = 80;
+                        } else if (pengajuan.status === 'selesai') {
+                            progres = 100;
+                        }
+                    }
+                %>
+                <h2 class="text-3xl font-bold mt-3">
+                    <% if (pengajuan) { %>
+                        <%= pengajuan.status.replaceAll('_', ' ').toUpperCase() %>
+                    <% } else { %>
+                        Belum Mengajukan
+                    <% } %>
+                </h2>
+               <p class="text-blue-100 text-sm mt-2">
+                    <% if (pengajuan) { %>
+                        Status pengajuan kamu akan diperbarui oleh petugas.
+                    <% } else { %>
+                        Silakan isi formulir untuk mengajukan pendataan.
+                    <% } %>
+                </p>
+                <div class="mt-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium">Progres Pengajuan</span>
+                        <span class="text-sm font-bold"><%= progres %>%</span>
+                    </div>
+
+                    <div class="w-full bg-white/30 rounded-full h-3">
+                        <div class="bg-white h-3 rounded-full transition-all duration-500"style="width: <%= progres %>%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAMBAR DI LUAR KARTU -->
+        <img src="quality_restoration_20261125140411138.png"alt="Ilustrasi Siswa" class="absolute w-56 md:w-72 right-10 bottom-0 z-20 object-contain">
+    </div>
+
+        <!-- INFORMASI -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+            <div class="bg-gradient-to-br from-blue-600 to-blue-300 rounded-xl p-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-white text-xl">Data Pengajuan</h3>
+                    <span class="text-2xl">📋</span>
+                </div>
+
+                <p class="text-white mt-3">Lengkapi formulir kondisi siswa untuk menyampaikan informasi kepada petugas</p>
+                <a href="#formulir" class="inline-block text-blue-100 font-semibold text-sm mt-4">Lengkapi data →</a>
+            </div>
+            <div id="pesan" class="bg-gradient-to-bl from-blue-600 to-blue-300 rounded-xl p-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-white text-xl">Pesan Petugas</h3>
+                    <span class="text-2xl">✉️</span>
+                </div>
+                <p class="text-white mt-3">
+                    <% if (pengajuan && pengajuan.pesan_siswa) { %>
+                        <%= pengajuan.pesan_siswa %>
+                    <% } else { %>
+                        Belum ada pesan dari petugas.
+                    <% } %>
+                </p>
+            </div>
+
+        </section>
+
+        <!-- FORMULIR -->
+        <section id="formulir" class="bg-white border border-slate-300 rounded-2xl p-6 md:p-8 mb-8 shadow-2xl">
+            <div class="mb-7">
+                <p class="text-blue-500 text-xs font-bold tracking-wider">DATA SISWA</p>
+                <h3 class="text-xl font-bold mt-2">Formulir Kondisi Siswa</h3>
+                <p class="text-sm text-slate-400 mt-2">Silakan lengkapi informasi berikut dengan benar.</p>
+            </div>
+            <form action="/siswa/pengajuan" method="POST" enctype="multipart/form-data">
+                <div class="bg-slate-50 rounded-xl p-5 md:p-6 space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Alamat Tempat Tinggal</label>
+                        <textarea name="alamat" rows="3" required placeholder="Masukkan alamat tempat tinggal" class="w-full bg-white border border-slate-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Status Tinggal</label>
+                            <select name="status_tinggal" required class="w-full bg-white border border-slate-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                <option value="">Pilih status tinggal</option>
+                                <option value="bersama_orang_tua">Bersama orang tua</option>
+                                <option value="wali_keluarga">Wali keluarga</option>
+                                <option value="kos">Kos</option>
+                                <option value="lainnya">Lainnya</option>
+                                <option value="tidak_ingin_menjawab">Tidak ingin menjawab</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Kondisi Hunian</label>
+                            <select name="kondisi_hunian" required class="w-full bg-white border border-slate-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                <option value="">Pilih kondisi hunian</option>
+                                <option value="layak">Layak</option>
+                                <option value="cukup">Cukup</option>
+                                <option value="perlu_perbaikan">Perlu perbaikan</option>
+                                <option value="tidak_ingin_menjawab">Tidak ingin menjawab</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Kondisi Keluarga</label>
+                        <select name="kondisi_keluarga" required class="w-full bg-white border border-slate-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                            <option value="">Pilih kondisi keluarga</option>
+                            <option value="tinggal_dengan_orang_tua">Tinggal dengan orang tua</option>
+                            <option value="salah_satu_orang_tua">Salah satu orang tua</option>
+                            <option value="wali_keluarga">Wali keluarga</option>
+                            <option value="lainnya">Lainnya</option>
+                            <option value="tidak_ingin_menjawab">Tidak ingin menjawab</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Kendala (Opsional)</label>
+                        <textarea name="kendala" rows="4" placeholder="Tuliskan kendala yang ingin disampaikan..." class="w-full bg-white border border-slate-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Upload Foto (Opsional)
+                        </label>
+
+                        <input
+                            type="file"name="foto" accept="image/png, image/jpeg" class="w-full bg-white">
+                        <p class="text-xs text-slate-400">Format JPG atau PNG, maksimal 2 MB.</p>
+                    </div>
+                </div>
+                <button type="submit" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg transition">Simpan Pengajuan</button>
+            </form>
+        </section>
+        <!-- FOOTER -->
+        <footer class="text-center text-xs text-slate-400 py-5">
+            © 2026 Pendataan Kondisi dan Dukungan Siswa
+            <br>
+            SMK Negeri 8 Malang
+        </footer>
+    </main>
+        <script>
+    window.addEventListener('load', function () {
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get('berhasil') === '1') {
+            setTimeout(function () {
+                alert('Pengajuan kamu berhasil disimpan!');
+
+                window.history.replaceState({}, document.title, '/siswa');
+            }, 300);
+        }
+    });
+</script>
+</div>
+</body>
+</html>
